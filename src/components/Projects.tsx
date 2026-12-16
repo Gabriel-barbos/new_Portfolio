@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader } from './ui/card';
 import { ExternalLink, ChevronDown, Sparkles } from 'lucide-react';
 import { Button } from './ui/moving-border';
 import GitHubButton from './GithubButton';
+import { toast } from 'sonner';
 import { getTranslatedProjects } from '../utils/projectsData';
 
 const Projects = () => {
@@ -109,7 +110,21 @@ const Projects = () => {
                     </a>
                   </Button>
 
-                  <GitHubButton href={project.repoUrl}>{t('projects.viewRepository')}</GitHubButton>
+                  <GitHubButton
+                    href={project.repoUrl}
+                    onClick={
+                      !project.repoUrl
+                        ? () =>
+                            toast.info(
+                              locale === 'pt'
+                                ? 'Código privado — este repositório não está disponível de forma open-source.'
+                                : 'Private repository — this source code is not available as open-source.'
+                            )
+                        : undefined
+                    }
+                  >
+                    {t('projects.viewRepository')}
+                  </GitHubButton>
                 </div>
               </div>
             </Card>

@@ -32,6 +32,7 @@ import jarvis from "../assets/projects/JARVIS.png"
 import aiLobby from "../assets/projects/Ailobby.png"
 import am from "../assets/projects/am.png"
 import f1 from "../assets/projects/f1dash.png"
+import g7Class from "../assets/projects/G7 Class.png"
 export type Locale = 'en' | 'pt';
 
 export interface Project {
@@ -60,7 +61,17 @@ interface ProjectTranslations {
 
 export const projectTranslations: ProjectTranslations = {
   pt: {
-14: {
+    15: {
+      title: 'G7 Class',
+      description: 'Plataforma interativa para ensino de inglês e gestão de materiais de estudo para professores e alunos.',
+      features: [
+        'Representações 3D interativas',
+        'Texto falado para prática de pronúncia',
+        'Exercícios corrigidos por IA',
+        'Layout dinâmico das aulas',
+      ],
+    },
+    14: {
       title: 'F1 Smart Flash',
       description: 'App para integração UDP com console para exibir informações do game, com iluminação Iot inteligente e engenheiro de corrida com IA',
       features: [
@@ -211,6 +222,16 @@ export const projectTranslations: ProjectTranslations = {
     },
   },
   en: {
+    15: {
+      title: 'G7 Class',
+      description: 'Interactive English teaching platform for managing study materials for teachers and students.',
+      features: [
+        'Interactive 3D representations',
+        'Spoken text for pronunciation practice',
+        'AI-graded exercises',
+        'Dynamic lesson layout',
+      ],
+    },
     12: {
       title: 'AI Lobby',
       description: 'Hub of AI agents specialized in tasks + telegram bot to interact with agents',
@@ -352,6 +373,18 @@ export const projectTranslations: ProjectTranslations = {
 };
 
 export const projectsBaseData: Omit<Project, 'title' | 'description' | 'features'>[] = [
+  {
+    id: 15,
+    image: g7Class,
+    previewUrl: 'https://www.instagram.com/reel/DgqPIMPhql9/?lqvp=NzZzb2l2bjZhZTl5',
+    repoUrl: '',
+    technologies: [
+      { name: 'React', icon: react },
+      { name: 'TypeScript', icon: typescript },
+      { name: 'Tailwind CSS', icon: tailwind },
+      { name: 'Gemini AI', icon: gemini },
+    ],
+  },
 
     {
     id: 14,

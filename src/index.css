@@ -168,6 +168,74 @@
   }
 }
 
+@layer components {
+  /* Education Credential Lanyard & Rank Shield Utilities */
+  .lanyard-weave {
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.09) 0px,
+        rgba(255, 255, 255, 0.09) 2px,
+        transparent 2px,
+        transparent 5px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(0, 0, 0, 0.14) 0px,
+        rgba(0, 0, 0, 0.14) 2px,
+        transparent 2px,
+        transparent 5px
+      );
+  }
+
+  .hazard-micro-stripe {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(245, 158, 11, 0.55) 0px,
+      rgba(245, 158, 11, 0.55) 4px,
+      rgba(24, 24, 27, 0.85) 4px,
+      rgba(24, 24, 27, 0.85) 8px
+    );
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes shield-sheen {
+  0% {
+    transform: translateX(-160%) rotate(-25deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  42% {
+    transform: translateX(220%) rotate(-25deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(220%) rotate(-25deg);
+    opacity: 0;
+  }
+}
+
+.animate-shield-sheen {
+  animation: shield-sheen 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shield-sheen {
+    animation: none;
+  }
+}
+
 @theme inline {
   @keyframes pulse {
   0%, 100% {
